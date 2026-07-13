@@ -1,6 +1,88 @@
-.correct {
-    background-color: lightgreen;
+body{
+    background-color: #1e1e2e;
+    color: #d4d4d4; /*couleur du texte*/
+    font-family: "Consolas", "Courier New", monospace; /*essaye d'abord avec Consolas, si non, Courier New, sinon monospace*/
 }
-.incorrect {
-    background-color: lightcoral;
+#quiz {
+    max-width: 600px; /*dit à l'élément de ne jamais dépasser 600px de largeur*/
+    margin: 40px auto; /*centre l'élément horizontalement et ajoute un espace de 40px en haut et en bas*/
+    padding: 24px; /*ajoute un espace de 24px à l'intérieur de l'élément pour éviter que le contenu ne touche le cadre en fait*/
+    background-color: #252535; /*couleur de fond du quiz*/
+    border-radius: 10px;
+    border: 1px solid #3a3a4d; /*ajoute une bordure de 1px autour du quiz avec une couleur légèrement plus claire que le fond*/
+}
+#options-list button {
+    display: block; /*chaque bouton occupe sa propre ligne */
+    width: 100%; /*assure que le bouton prend toute la largeur de son conteneur*/
+    text-align: left; /*aligne le texte du bouton à gauche*/
+    margin-bottom: 10px; /*ajoute un espace de 10px en dessous de chaque bouton*/
+    padding: 10px; /*ajoute un espace de 10px à l'intérieur du bouton pour le rendre plus grand et plus facile à cliquer*/
+    background-color: #2d2d3d; /*couleur de fond du bouton*/
+    color: #d4d4d4; /*couleur du texte du bouton*/
+    border: 1px solid #3a3a4d; /*ajoute une bordure de 1px autour du bouton*/
+    border-radius: 5px; /*arrondit les coins du bouton*/
+    cursor: pointer; /*change le curseur en une main lorsqu'on survole le bouton pour indiquer qu'il est cliquable*/
+    font-family: inherit; /*assure que le bouton utilise la même police que le reste du quiz*/
+    font-size: 14px; /*assure que le texte du bouton est de taille lisible*/
+}
+#options-list button:hover {
+    background-color: #3a3a4d; /*change la couleur de fond du bouton lorsqu'on le survole pour donner un retour visuel à l'utilisateur*/
+    border-color: #61afef; /*change la couleur de la bordure du bouton lorsqu'on le survole pour donner un retour visuel à l'utilisateur*/
+}
+#options-list button.correct {
+    background-color: #2d4a2d;
+    border-color: #4fd67a;
+    color:#4fd67a
+}
+#options-list button.incorrect {
+    background-color: #4a2d2d;
+    border-color: #ff6b6b;
+    color:#ff6b6b
+}
+#prev-btn, #next-btn {
+    padding: 10px 18px; /*ajoute un espace de 10px en haut et en bas et de 18px à gauche et à droite du bouton*/
+    background-color: #61afef; /*couleur de fond du bouton*/
+    color: #1e1e2e; /*couleur du texte du bouton*/
+    border: none; /*supprime la bordure par défaut du bouton*/
+    border-radius: 5px; /*arrondit les coins du bouton*/
+    cursor: pointer; /*change le curseur en une main lorsqu'on survole le bouton pour indiquer qu'il est cliquable*/
+    font-family: inherit; /*assure que le bouton utilise la même police que le reste du quiz*/
+    font-size: 14px; /*assure que le texte du bouton est de taille lisible*/
+    font-weight: bold; /*rend le texte du bouton en gras pour le rendre plus visible*/
+    margin-top: 12px; /*ajoute un espace de 12px au-dessus du bouton pour le séparer des autres éléments*/
+    margin-right: 8px; /*ajoute un espace de 8px à droite du bouton pour le séparer des autres éléments*/
+}
+
+#prev-btn:hover, #next-btn:hover {
+    background-color: #7cc0ff; /*change la couleur de fond du bouton lorsqu'on le survole pour donner un retour visuel à l'utilisateur*/
+}
+
+#prev-btn:disabled, #next-btn:disabled { /*cible l'état désactivé*/
+    background-color: #3a3a4d; /*change la couleur de fond du bouton lorsqu'il est désactivé pour indiquer qu'il n'est pas cliquable*/
+    cursor: not-allowed; /*change le curseur en un cercle barré lorsqu'on survole le bouton pour indiquer qu'il n'est pas cliquable*/
+    color: #6b6b7d; /*change la couleur du texte du bouton lorsqu'il est désactivé pour indiquer qu'il n'est pas cliquable*/
+}
+h1 {
+    color:#61afef;
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 5px solid #3a3a4d; /*ajoute une ligne en dessous du titre pour le séparer du reste du contenu*/
+    padding-bottom: 12px; /*ajoute un espace de 10px en dessous du titre pour le séparer du reste du contenu*/
+}
+@media (max-width: 600px) {
+    #quiz {
+        padding: 16px; /*réduit le padding à 16px pour les écrans plus petits*/
+    }
+    #options-list button {
+        font-size: 12px; /*réduit la taille de la police à 12px pour les écrans plus petits*/
+        padding: 8px; /*réduit le padding à 8px pour les écrans plus petits*/
+    }
+    #prev-btn, #next-btn {
+        font-size: 12px; /*réduit la taille de la police à 12px pour les écrans plus petits*/
+        padding: 8px 14px; /*réduit le padding à 8px en haut et en bas et à 14px à gauche et à droite pour les écrans plus petits*/
+    }
+    h1 {
+        font-size: 22px;
+   }
 }

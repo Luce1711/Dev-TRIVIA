@@ -4,6 +4,8 @@ let hasAnswered = false; // ceci va permettre de bloquer les clics après une r�
 let score = 0;
 let timeLeft = 15;
 let timerInterval;
+const nextBtn = document.getElementById("next-btn");
+const prevBtn = document.getElementById("prev-btn");
 
 
 function startTimer() {
@@ -48,10 +50,12 @@ function renderQuestion() {
         });
         optionsContainer.appendChild(btn);
     });
+    prevBtn.disabled = (currentIndex === 0); // si on est à la première question, le bouton précédent est désactivé
+    nextBtn.disabled = (currentIndex === QUESTIONS.length - 1); // si on est à la dernière question, le bouton suivant est désactivé
 }
 renderQuestion();
 
-const nextBtn = document.getElementById("next-btn");
+
 
 nextBtn.addEventListener("click", function(){ // ce bouton est lç pour qu'à chaque fois qu'on clique sur suivant , la prochaine question apparaisse avec ses options et lescénario continue    currentIndex = currentIndex + 1; 
     goToNextQuestion();
@@ -64,7 +68,7 @@ function showResults(){
     `;
 }
 
-const prevBtn = document.getElementById("prev-btn");
+
 
 prevBtn.addEventListener("click", function(){
     if(currentIndex > 0){
